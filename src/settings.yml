@@ -6,36 +6,19 @@ static_data: ''
 polling_verb: get
 framework_version: 2.3.7
 serverless_language: ''
+refresh_interval_floor: ''
 polling_url: ''
 polling_headers: ''
 polling_body: ''
 id: 30089
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
-oauth_authorize_url: ''
-oauth_token_url: ''
-oauth_scopes: ''
-oauth_scope_separator: ''
-oauth_refresh_url: ''
-oauth_auth_params: ''
-oauth_token_headers: ''
-oauth_token_site: ''
-oauth_token_params: ''
-oauth_token_request_auth_method: ''
-oauth_body_format: ''
-oauth_token_response_metadata: ''
-oauth_authorization_method: ''
-oauth_refresh_params: ''
-oauth_token_field_name: ''
-oauth_expiry_field_name: ''
-oauth_expiry_strategy: ''
-oauth_fixed_expiry_ms: ''
 custom_fields:
 - keyname: author_bio
   field_type: author_bio
   name: About This Plugin
   category: custom,calendar
-  description: Plan breakfast, lunch, and dinner for every day of the week. Source code and documentation are available on <a href="https://github.com/michaelkurath/TRMNL_Weekly-Meal-Planner" target="_blank" rel="noopener">GitHub</a>.
+  description: See what is for dinner tonight and what is coming up later in the week. Paste one dinner per line, Monday through Sunday, in Weekly dinners. Use the individual meal fields to plan breakfast, lunch, or dinner separately. Hide meal types you do not need. The current day is highlighted on your display. Day names and meal labels are available in six languages.
   email_address: michael.kurath@gmail.com
   learn_more_url: https://github.com/michaelkurath/TRMNL_Weekly-Meal-Planner
 - keyname: locale
@@ -72,6 +55,12 @@ custom_fields:
   options:
   - true
   - false
+- keyname: weekly_dinners
+  field_type: text
+  name: Weekly dinners
+  rows: 7
+  optional: true
+  description: Paste one dinner per line, Monday through Sunday. Blank or missing lines use the corresponding individual dinner field below. Use a dash to leave a day unplanned.
 - keyname: monday_breakfast
   field_type: text
   name: Monday Breakfast
@@ -157,5 +146,5 @@ custom_fields:
   name: Sunday Dinner
   placeholder: Dinner
 name: Weekly Meal Planner
-description: Plan weekly meals at a glance
+description: What’s for dinner this week?
 refresh_interval: 1440

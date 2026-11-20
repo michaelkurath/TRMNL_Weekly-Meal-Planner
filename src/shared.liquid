@@ -151,6 +151,18 @@
 {% assign sunday_lunch = trmnl.plugin_settings.custom_fields_values.sunday_lunch | default: '-' %}
 {% assign sunday_dinner = trmnl.plugin_settings.custom_fields_values.sunday_dinner | default: '-' %}
 
+{% comment %}Each line maps to its weekday. Empty or missing lines use the saved per-day dinner.{% endcomment %}
+{% capture dinner_line_break %}
+{% endcapture %}
+{% assign weekly_dinner_lines = trmnl.plugin_settings.custom_fields_values.weekly_dinners | default: "" | split: dinner_line_break %}
+{% assign monday_dinner = weekly_dinner_lines[0] | strip | escape | default: monday_dinner %}
+{% assign tuesday_dinner = weekly_dinner_lines[1] | strip | escape | default: tuesday_dinner %}
+{% assign wednesday_dinner = weekly_dinner_lines[2] | strip | escape | default: wednesday_dinner %}
+{% assign thursday_dinner = weekly_dinner_lines[3] | strip | escape | default: thursday_dinner %}
+{% assign friday_dinner = weekly_dinner_lines[4] | strip | escape | default: friday_dinner %}
+{% assign saturday_dinner = weekly_dinner_lines[5] | strip | escape | default: saturday_dinner %}
+{% assign sunday_dinner = weekly_dinner_lines[6] | strip | escape | default: sunday_dinner %}
+
 <style>
   .meal-test-layout {
     height: 100%;
