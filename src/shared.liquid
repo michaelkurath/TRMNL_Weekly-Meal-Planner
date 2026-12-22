@@ -1,5 +1,8 @@
-{% assign current_week = 'now' | date: '%V' %}
-{% assign current_dow = 'now' | date: '%u' %}
+{% comment %}TRMNL provides the user's current UTC offset in seconds.{% endcomment %}
+{% assign user_utc_offset = trmnl.user.utc_offset | default: 0 %}
+{% assign local_timestamp = 'now' | date: '%s' | plus: user_utc_offset %}
+{% assign current_week = local_timestamp | date: '%V' %}
+{% assign current_dow = local_timestamp | date: '%u' %}
 
 {% assign show_breakfast = trmnl.plugin_settings.custom_fields_values.show_breakfast | default: "true" | downcase | strip %}
 {% assign show_lunch = trmnl.plugin_settings.custom_fields_values.show_lunch | default: "true" | downcase | strip %}

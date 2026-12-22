@@ -27,3 +27,13 @@ This repository is connected through [TRMNL GitHub Sync](https://help.trmnl.com/
 ## License
 
 Published under the [TRMNL Community Plugin License](LICENSE). The plugin's visual design, data parsing logic, and markup are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The highlighted weekday uses the account's local time zone via TRMNL's
+`trmnl.user.utc_offset`. The default refresh interval is 15 minutes; actual
+device display changes also depend on its playlist and wake schedule.
+
+Regression tests (independent Liquid renderer):
+```sh
+python -m pip install python-liquid==3.0.0
+TZ=UTC python -m unittest discover -s tests
+```
