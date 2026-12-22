@@ -147,4 +147,4 @@ custom_fields:
   placeholder: Dinner
 name: Weekly Meal Planner
 description: What’s for dinner this week?
-refresh_interval: 1440
+refresh_interval: 15
