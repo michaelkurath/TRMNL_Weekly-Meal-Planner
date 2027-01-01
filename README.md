@@ -13,6 +13,14 @@ A [TRMNL](https://trmnl.com) plugin for planning breakfast, lunch, and dinner fo
 - Layouts for full screen, half horizontal, half vertical, and quadrant views
 - Responsive sizing for TRMNL and TRMNL X
 
+## Quick setup
+
+Open the plugin's custom settings on a phone or computer. Paste seven dinner lines (Monday through Sunday) into **Weekly dinners**; empty lines fall back to previously saved individual dinners. Use a dash for an intentionally unplanned dinner.
+
+Expand **Breakfast by day**, **Lunch by day**, or **Dinner by day** if you prefer individual fields. You only need to fill the meals you want. Expand **Display settings** to select your language and hide meal types you do not use. All existing field names and stored meal values are retained.
+
+The display distributes seven day cards across the available content height, with larger single-meal text on the full-screen layout. The current day remains highlighted; longer names are clipped or wrapped according to the layout to retain all seven days.
+
 ## Development
 
 Templates and settings live in [`src/`](src/) and can be previewed locally with [trmnlp](https://github.com/usetrmnl/trmnlp):
