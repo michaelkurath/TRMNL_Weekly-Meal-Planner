@@ -4,9 +4,9 @@
 {% assign current_week = local_timestamp | date: '%V' %}
 {% assign current_dow = local_timestamp | date: '%u' %}
 
-{% assign show_breakfast = trmnl.plugin_settings.custom_fields_values.show_breakfast | default: "true" | downcase | strip %}
-{% assign show_lunch = trmnl.plugin_settings.custom_fields_values.show_lunch | default: "true" | downcase | strip %}
-{% assign show_dinner = trmnl.plugin_settings.custom_fields_values.show_dinner | default: "true" | downcase | strip %}
+{% assign show_breakfast = trmnl.plugin_settings.custom_fields_values.show_breakfast | append: "" | default: "true" | downcase | strip %}
+{% assign show_lunch = trmnl.plugin_settings.custom_fields_values.show_lunch | append: "" | default: "true" | downcase | strip %}
+{% assign show_dinner = trmnl.plugin_settings.custom_fields_values.show_dinner | append: "" | default: "true" | downcase | strip %}
 
 {% assign raw_locale = trmnl.plugin_settings.custom_fields_values.locale | default: "default" | downcase | strip %}
 
@@ -158,13 +158,18 @@
 {% capture dinner_line_break %}
 {% endcapture %}
 {% assign weekly_dinner_lines = trmnl.plugin_settings.custom_fields_values.weekly_dinners | default: "" | split: dinner_line_break %}
-{% assign monday_dinner = weekly_dinner_lines[0] | strip | escape | default: monday_dinner %}
-{% assign tuesday_dinner = weekly_dinner_lines[1] | strip | escape | default: tuesday_dinner %}
-{% assign wednesday_dinner = weekly_dinner_lines[2] | strip | escape | default: wednesday_dinner %}
-{% assign thursday_dinner = weekly_dinner_lines[3] | strip | escape | default: thursday_dinner %}
-{% assign friday_dinner = weekly_dinner_lines[4] | strip | escape | default: friday_dinner %}
-{% assign saturday_dinner = weekly_dinner_lines[5] | strip | escape | default: saturday_dinner %}
-{% assign sunday_dinner = weekly_dinner_lines[6] | strip | escape | default: sunday_dinner %}
+{% assign monday_dinner = weekly_dinner_lines[0] | strip | default: monday_dinner %}
+{% assign tuesday_dinner = weekly_dinner_lines[1] | strip | default: tuesday_dinner %}
+{% assign wednesday_dinner = weekly_dinner_lines[2] | strip | default: wednesday_dinner %}
+{% assign thursday_dinner = weekly_dinner_lines[3] | strip | default: thursday_dinner %}
+{% assign friday_dinner = weekly_dinner_lines[4] | strip | default: friday_dinner %}
+{% assign saturday_dinner = weekly_dinner_lines[5] | strip | default: saturday_dinner %}
+{% assign sunday_dinner = weekly_dinner_lines[6] | strip | default: sunday_dinner %}
+
+{% assign visible_meals = 0 %}
+{% if show_breakfast != "false" %}{% assign visible_meals = visible_meals | plus: 1 %}{% endif %}
+{% if show_lunch != "false" %}{% assign visible_meals = visible_meals | plus: 1 %}{% endif %}
+{% if show_dinner != "false" %}{% assign visible_meals = visible_meals | plus: 1 %}{% endif %}
 
 <style>
   .meal-test-layout {
@@ -181,7 +186,9 @@
     width: 100%;
     display: grid;
     box-sizing: border-box;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
   }
 
   .meal-card {
@@ -189,7 +196,16 @@
     border-radius: 6px;
     box-sizing: border-box;
     min-width: 0;
+    min-height: 0;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meal-full .meal-card:last-child,
+  .meal-half-horizontal .meal-card:last-child,
+  .meal-quadrant .meal-card:last-child {
+    grid-column: 1 / -1;
   }
 
   .meal-card.today {
@@ -198,6 +214,7 @@
   }
 
   .meal-day {
+    flex: 0 0 auto;
     font-weight: 700;
     border-bottom: 1px solid currentColor;
     line-height: 1;
@@ -208,7 +225,10 @@
 
   .meal-line {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
     min-width: 0;
     line-height: 1.05;
   }
@@ -244,7 +264,7 @@
   }
 
   .meal-full .meal-line {
-    font-size: 14px;
+    font-size: 16px;
     gap: 6px;
   }
 
@@ -256,10 +276,22 @@
     flex: 1 1 auto;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     white-space: normal;
     overflow-wrap: anywhere;
     text-overflow: clip;
+  }
+
+  .meal-full.meal-count-1 .meal-line {
+    font-size: 22px;
+  }
+
+  .meal-full.meal-count-1 .meal-value {
+    -webkit-line-clamp: 3;
+  }
+
+  .meal-full.meal-count-2 .meal-value {
+    -webkit-line-clamp: 2;
   }
 
   .meal-half-horizontal .meal-card-grid {
@@ -290,6 +322,7 @@
 
   .meal-half-vertical .meal-card-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
     gap: 3px;
   }
 
@@ -367,6 +400,14 @@
   }
 
   .meal-full .meal-value {
+    -webkit-line-clamp: 1;
+  }
+
+  .meal-full.meal-count-1 .meal-line {
+    font-size: 30px;
+  }
+
+  .meal-full.meal-count-1 .meal-value {
     -webkit-line-clamp: 3;
   }
 
